@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Pathway Navigator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 AI Career Pathway Navigator</h1>
+            <p>Your personalized guide to academic and career success</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('profile')">👤 Student Profile</button>
+            <button class="nav-tab" onclick="showTab('pathways')">🗺️ Career Pathways</button>
+            <button class="nav-tab" onclick="showTab('opportunities')">💼 Opportunities</button>
+            <button class="nav-tab" onclick="showTab('dashboard')">📊 Dashboard</button>
+        </div>
+
+        <div class="content">
+            <!-- Student Profile Tab -->
+            <div id="profile" class="tab-content active">
+                <div class="profile-card">
+                    <h2>Welcome, Student!</h2>
+                    <p>Complete your profile to get personalized career recommendations</p>
+                </div>
+
+                <div class="profile-info">
+                    <div class="info-item">
+                        <label>Major/Field of Study</label>
+                        <input type="text" placeholder="e.g., Computer Science" id="major">
+                    </div>
+                    <div class="info-item">
+                        <label>Graduation Year</label>
+                        <input type="text" placeholder="e.g., 2026" id="gradYear">
+                    </div>
+                    <div class="info-item">
+                        <label>Key Skills (comma separated)</label>
+                        <input type="text" placeholder="e.g., Python, Data Analysis, UX Design" id="skills">
+                    </div>
+                    <div class="info-item">
+                        <label>Career Interests</label>
+                        <input type="text" placeholder="e.g., Software Development, Product Management" id="interests">
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn-primary" onclick="updateProfile()">💾 Save Profile & Generate Pathways</button>
+                </div>
+            </div>
+
+            <!-- Career Pathways Tab -->
+            <div id="pathways" class="tab-content">
+                <h2>Your Personalized Career Pathways</h2>
+                <p style="color: #6c757d; margin-bottom: 25px;">AI-generated career paths based on your profile</p>
+
+                <div class="visual-map">
+                    <h3>Career Journey Map</h3>
+                    <div class="map-nodes">
+                        <div class="connection-line"></div>
+                        <div class="map-node active">
+                            <div>📚</div>
+                            <div style="font-size: 0.9em;">Current</div>
+                        </div>
+                        <div class="map-node">
+                            <div>🎓</div>
+                            <div style="font-size: 0.9em;">Entry</div>
+                        </div>
+                        <div class="map-node">
+                            <div>📈</div>
+                            <div style="font-size: 0.9em;">Mid-Level</div>
+                        </div>
+                        <div class="map-node">
+                            <div>⭐</div>
+                            <div style="font-size: 0.9em;">Senior</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3>Recommended Career Paths</h3>
+                    
+                    <div class="career-card" onclick="selectCareer(this)">
+                        <span class="ai-badge">🤖 95% Match</span>
+                        <h3>Software Engineer</h3>
+                        <p>Design, develop, and maintain software applications. Work on cutting-edge technologies and solve complex problems.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Problem Solving</span>
+                            <span class="skill-tag">Teamwork</span>
+                        </div>
+                        <p style="margin-top: 15px; color: #6c757d;"><strong>Avg Salary:</strong> $95,000 - $140,000</p>
+                    </div>
+
+                    <div class="career-card" onclick="selectCareer(this)">
+                        <span class="ai-badge">🤖 88% Match</span>
+                        <h3>UX/UI Designer</h3>
+                        <p>Create intuitive and engaging user experiences for digital products. Combine creativity with user research.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">User Research</span>
+                            <span class="skill-tag">Design Thinking</span>
+                            <span class="skill-tag">Prototyping</span>
+                        </div>
+                        <p style="margin-top: 15px; color: #6c757d;"><strong>Avg Salary:</strong> $75,000 - $115,000</p>
+                    </div>
+
+                    <div class="career-card" onclick="selectCareer(this)">
+                        <span class="ai-badge">🤖 82% Match</span>
+                        <h3>Data Analyst</h3>
+                        <p>Transform data into actionable insights. Help organizations make data-driven decisions.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Excel</span>
+                            <span class="skill-tag">Tableau</span>
+                            <span class="skill-tag">Statistics</span>
+                        </div>
+                        <p style="margin-top: 15px; color: #6c757d;"><strong>Avg Salary:</strong> $65,000 - $95,000</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opportunities Tab -->
+            <div id="opportunities" class="tab-content">
+                <h2>Opportunities Board</h2>
+                <p style="color: #6c757d; margin-bottom: 25px;">AI-matched internships and jobs tailored to your profile</p>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>🔍 Search</label>
+                        <input type="text" placeholder="Search opportunities..." id="searchOpp">
+                    </div>
+                    <div class="filter-group">
+                        <label>📍 Location</label>
+                        <select id="locationFilter">
+                            <option>All Locations</option>
+                            <option>Remote</option>
+                            <option>New York, NY</option>
+                            <option>San Francisco, CA</option>
+                            <option>Austin, TX</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>💼 Type</label>
+                        <select id="typeFilter">
+                            <option>All Types</option>
+                            <option>Internship</option>
+                            <option>Full-Time</option>
+                            <option>Part-Time</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>🏢 Industry</label>
+                        <select id="industryFilter">
+                            <option>All Industries</option>
+                            <option>Technology</option>
+                            <option>Finance</option>
+                            <option>Healthcare</option>
+                            <option>Education</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="opportunitiesList">
+                    <div class="opportunity-card">
+                        <div class="opp-header">
+                            <div class="opp-title">
+                                <h3>Software Engineering Intern</h3>
+                                <div class="opp-company">Google</div>
+                            </div>
+                            <div class="match-score">⭐ 95% Match</div>
+                        </div>
+                        <div class="opp-details">
+                            <div class="opp-detail">📍 Mountain View, CA</div>
+                            <div class="opp-detail">💰 $8,000/month</div>
+                            <div class="opp-detail">⏰ Summer 2026</div>
+                        </div>
+                        <p style="margin: 15px 0; color: #495057;">Work on cutting-edge projects with world-class engineers. Build scalable systems used by billions.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">Algorithms</span>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="bookmark-btn" onclick="toggleBookmark(this)">🔖 Bookmark</button>
+                            <button class="apply-btn" onclick="applyToJob(this)">Apply Now</button>
+                        </div>
+                    </div>
+
+                    <div class="opportunity-card">
+                        <div class="opp-header">
+                            <div class="opp-title">
+                                <h3>UX Design Intern</h3>
+                                <div class="opp-company">Meta</div>
+                            </div>
+                            <div class="match-score">⭐ 88% Match</div>
+                        </div>
+                        <div class="opp-details">
+                            <div class="opp-detail">📍 Menlo Park, CA</div>
+                            <div class="opp-detail">💰 $7,500/month</div>
+                            <div class="opp-detail">⏰ Summer 2026</div>
+                        </div>
+                        <p style="margin: 15px 0; color: #495057;">Design products that connect billions of people. Work alongside top designers and researchers.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">User Research</span>
+                            <span class="skill-tag">Prototyping</span>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="bookmark-btn" onclick="toggleBookmark(this)">🔖 Bookmark</button>
+                            <button class="apply-btn" onclick="applyToJob(this)">Apply Now</button>
+                        </div>
+                    </div>
+
+                    <div class="opportunity-card">
+                        <div class="opp-header">
+                            <div class="opp-title">
+                                <h3>Data Analyst Intern</h3>
+                                <div class="opp-company">Amazon</div>
+                            </div>
+                            <div class="match-score">⭐ 82% Match</div>
+                        </div>
+                        <div class="opp-details">
+                            <div class="opp-detail">📍 Seattle, WA</div>
+                            <div class="opp-detail">💰 $6,800/month</div>
+                            <div class="opp-detail">⏰ Summer 2026</div>
+                        </div>
+                        <p style="margin: 15px 0; color: #495057;">Analyze large datasets to drive business decisions. Learn from data scientists and business leaders.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Excel</span>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="bookmark-btn" onclick="toggleBookmark(this)">🔖 Bookmark</button>
+                            <button class="apply-btn" onclick="applyToJob(this)">Apply Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content">
+                <h2>Your Progress Dashboard</h2>
+                <p style="color: #6c757d; margin-bottom: 25px;">Track your career journey and application status</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Applications</div>
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Submitted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Interviews</div>
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Scheduled</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Opportunities</div>
+                        <div class="stat-number">45</div>
+                        <div class="stat-label">Matched</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Profile</div>
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">Complete</div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h3>Career Readiness Progress</h3>
+                    
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span><strong>Resume Completion</strong></span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 90%;">90%</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span><strong>Skills Assessment</strong></span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 75%;">75%</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span><strong>Portfolio Development</strong></span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 60%;">60%</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span><strong>Network Building</strong></span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 45%;">45%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #fff3cd; padding: 20px; border-radius: 10px; border-left: 5px solid #ffc107;">
+                    <h4 style="color: #856404; margin-bottom: 10px;">🎯 AI Recommendations</h4>
+                    <ul style="color: #856404; margin-left: 20px;">
+                        <li>Complete your portfolio by adding 2 more projects</li>
+                        <li>Connect with 5 professionals in your target field on LinkedIn</li>
+                        <li>Apply to 3 more positions this week to reach your goal</li>
+                        <li>Schedule a mock interview to prepare for upcoming opportunities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
